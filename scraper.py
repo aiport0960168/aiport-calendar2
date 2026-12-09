@@ -1440,9 +1440,12 @@ def _fit_sizes(event_col, seminar_col):
 
 
 def _newsletter_period_start(now):
-    """あいぽーと通信の対象期間の開始日。基本は当月16日、毎月15日17時以降は翌月16日に切り替える。"""
+    """あいぽーと通信の対象期間の開始日。基本は翌月16日、月末日には翌々月16日に切り替える（通信の作成が前倒しのため、1か月早めた）。"""
     y, m = now.year, now.month
-    if now.day > 15 or (now.day == 15 and now.hour >= 17):
+    y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    last_day = (datetime.date(y, m, 1) - datetime.timedelta(days=1)).day
+    if now.day == last_day:
+    
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     return datetime.date(y, m, 16)
 
