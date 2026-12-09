@@ -780,6 +780,13 @@ def generate_html(events, updated_str, week_start, week_end, period_start, perio
                   f"〜{week_end.month}月{week_end.day}日（{wd_jp[week_end.weekday()]}）")
     period_label = (f"{period_start.month}月{period_start.day}日（{wd_jp[period_start.weekday()]}）"
                     f"〜{period_end.month}月{period_end.day}日（{wd_jp[period_end.weekday()]}）")
+    period_simple = f"{period_start.month}月{period_start.day}日〜{period_end.month}月{period_end.day}日"
+    _ns_y, _ns_m = (period_start.year + 1, 1) if period_start.month == 12 else (period_start.year, period_start.month + 1)
+    next_start = datetime.date(_ns_y, _ns_m, 16)
+    next_end = _period_end(next_start)
+    next_simple = f"{next_start.month}月{next_start.day}日〜{next_end.month}月{next_end.day}日"
+    switch_day = datetime.date(period_start.year, period_start.month, 1) - datetime.timedelta(days=1)
+    switch_label = f"{switch_day.month}月{switch_day.day}日"
     html = f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -937,16 +944,16 @@ def generate_html(events, updated_str, week_start, week_end, period_start, perio
 
   <div class="actions">
     <a class="action-card docx" href="weekly.docx" download>📄 週報ダウンロード（Word）<span>対象: {week_label}分</span></a>
-    <a class="action-card excel" href="newsletter.xlsx" download>📊 あいぽーと通信用カレンダー（Excel）<span>対象: {period_label}分</span></a>
+    <a class="action-card excel" href="newsletter.xlsx" download>📊 あいぽーと通信用カレンダー（Excel）<span>対象: {period_simple}分</span></a>
     {radio_card}
     {stats_card}
     {people_card}
   </div>
 
   <div class="info-box">
-    <p>※データは毎日6時00分と17時00分に自動更新されます。手動で更新する場合は右上の「最新情報に更新」から、GitHubのページで「Run workflow」を押してください。</p>
+    <p>※データは毎日6時00分・17時00分・21時00分に自動更新されます。手動で更新する場合は右上の「最新情報に更新」から、GitHubのページで「Run workflow」を押してください。</p>
     <p>※週報は今週の月曜〜日曜の7日分（1日1ページ）です。木曜17時以降は翌週分に切り替わります。</p>
-    <p>※あいぽーと通信用カレンダーは16日〜翌月15日分です。毎日21時に更新します。</p>
+    <p>※あいぽーと通信用カレンダーは16日〜翌月15日分です。毎日21時に更新します。現在ダウンロードできるのは{period_simple}分で、{switch_label}に{next_simple}分へ切り替わります。</p>
     {radio_note}
   </div>
 
