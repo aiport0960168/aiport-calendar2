@@ -1445,7 +1445,6 @@ def _newsletter_period_start(now):
     y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     last_day = (datetime.date(y, m, 1) - datetime.timedelta(days=1)).day
     if now.day == last_day:
-    
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     return datetime.date(y, m, 16)
 
